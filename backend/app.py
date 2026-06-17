@@ -35,11 +35,6 @@ def get_students():
     students = db.get_all_students()
     return jsonify(students), 200
 
-    # TODO: replace with your implementation. This is a mock response
-    return jsonify([
-        {'course': 'COMP1531', 'id': 1, 'mark': 85, 'name': 'Alice Zhang'},
-        {'course': 'COMP1531', 'id': 2, 'mark': 72, 'name': 'Bob Smith'}
-    ]), 200
 
 
 @app.route("/students", methods=["POST"])
@@ -71,9 +66,6 @@ def create_student():
     created = db.insert_student(name.strip(), course.strip(), mark)
     return jsonify(created), 200
 
-    student_data = request.json
-
-    pass
 
 
 @app.route("/students/<int:student_id>", methods=["PUT"])
@@ -107,7 +99,6 @@ def update_student(student_id):
         return _not_found("Student not found")
     return jsonify(updated), 200
 
-    pass  # replace with your implementation
 
 
 @app.route("/students/<int:student_id>", methods=["DELETE"])
@@ -121,7 +112,6 @@ def delete_student(student_id):
         return _not_found("Student not found")
     return jsonify(deleted), 200
 
-    pass  # replace with your implementation
 
 
 @app.route("/stats")
@@ -142,8 +132,6 @@ def get_stats():
         "max": max(marks),
     }
     return jsonify(stats), 200
-
-    pass  # replace with your implementation
 
 
 @app.route("/")
